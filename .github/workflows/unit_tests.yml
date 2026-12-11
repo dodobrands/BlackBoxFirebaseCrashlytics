@@ -33,7 +33,7 @@ jobs:
           - destination: "platform=watchOS Simulator"
             platform: watchos
             device: "Apple Watch Ultra 4 (49mm)"
-            system: "com.apple.CoreSimulator.SimRuntime.watchOS-27-0"
+            system: "com.apple.CoreSimulator.SimRuntime.watchOS-27-2"
 
     steps:
     - name: Get source code
