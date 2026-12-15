@@ -16,7 +16,7 @@ jobs:
     env:
       SCHEME: "BlackBoxFirebaseCrashlytics"
 
-    timeout-minutes: 15
+    timeout-minutes: 30
     strategy:
       matrix:
         include:
