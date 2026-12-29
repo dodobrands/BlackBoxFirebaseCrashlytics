@@ -22,7 +22,7 @@
             @Step {
                 Set up BlackBox right after it.
                 
-                Anything logged before both calls have run never reaches Crashlytics. If you connect several loggers, put them all in this list: a new `BlackBox.instance` replaces the previous one.
+                Anything logged before both calls have run never reaches Crashlytics. If you connect several loggers, put them all in this list: a new [`BlackBox.instance`](https://dodobrands.github.io/BlackBox/documentation/blackbox/blackbox/instance) replaces the previous one.
                 
                 @Code(name: "AppDelegate.swift", file: "AppDelegate_2.swift")
             }
@@ -60,17 +60,17 @@
         
         @Steps {
             @Step {
-                Choose what to attach as messages in `messagesLogLevels`.
+                Choose what to attach as messages in [`messagesLogLevels`](doc:BlackBoxFirebaseCrashlytics/CrashlyticsLogger/init(messagesLogLevels:errorsLogLevels:logFormat:)).
                 
-                Logs, errors and measurements with these levels are attached to crashes and non-fatal errors. `withSpan` and `BlackBox.log("Text")` use the `debug` level unless you set another. Without `.debug`, as here, they are missing from the reports.
+                Logs, errors and measurements with these levels are attached to crashes and non-fatal errors. [`withSpan`](https://dodobrands.github.io/BlackBox/documentation/blackbox/withspan(_:userinfo:serviceinfo:level:category:fileid:function:line:operation:)-87hy8) and [`BlackBox.log("Text")`](https://dodobrands.github.io/BlackBox/documentation/blackbox/blackbox/log(_:userinfo:serviceinfo:level:category:parentevent:fileid:function:line:)) use the [`debug`](https://dodobrands.github.io/BlackBox/documentation/blackbox/bbloglevel/debug) level unless you set another. Without `.debug`, as here, they are missing from the reports.
                 
                 @Code(name: "AppDelegate.swift", file: "AppDelegate_5.swift", previousFile: "AppDelegate_2.swift")
             }
             
             @Step {
-                Choose which errors to record in `errorsLogLevels`.
+                Choose which errors to record in [`errorsLogLevels`](doc:BlackBoxFirebaseCrashlytics/CrashlyticsLogger/init(messagesLogLevels:errorsLogLevels:logFormat:)).
                 
-                `BlackBox.log(error)` with one of these levels creates a non-fatal error. `BlackBox.log("Text", level: .error)` is a message, so it never does. Errors have the `error` level unless you change it. [Lower the level](https://dodobrands.github.io/BlackBox/documentation/blackbox/loggingerrors#Change-the-level) of expected errors, so that `[.error]` skips them: Crashlytics keeps only the last eight non-fatal errors of a session, and frequent ones push out the rest.
+                [`BlackBox.log(error)`](https://dodobrands.github.io/BlackBox/documentation/blackbox/blackbox/log(_:serviceinfo:category:parentevent:fileid:function:line:)) with one of these levels creates a non-fatal error. `BlackBox.log("Text", level: .error)` is a message, so it never does. Errors have the [`error`](https://dodobrands.github.io/BlackBox/documentation/blackbox/bbloglevel/error) level unless you change it. [Lower the level](https://dodobrands.github.io/BlackBox/documentation/blackbox/loggingerrors#Change-the-level) of expected errors, so that `[.error]` skips them: Crashlytics keeps only the last eight non-fatal errors of a session, and frequent ones push out the rest.
                 
                 @Code(name: "AppDelegate.swift", file: "AppDelegate_6.swift")
             }
