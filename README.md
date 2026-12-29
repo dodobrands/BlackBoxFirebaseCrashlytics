@@ -9,7 +9,7 @@ Builds for iOS, macOS, Mac Catalyst, tvOS and watchOS. It also builds for vision
 
 ## Install
 
-Requires iOS 15, Mac Catalyst 15, macOS 10.15, tvOS 15 or watchOS 7, and Xcode 26.2 or later. `withSpan` needs BlackBox 6.2, which requires Xcode 27.
+Requires iOS 15, Mac Catalyst 15, macOS 11, tvOS 15 or watchOS 8, and Xcode 26.2 or later. `withSpan` needs BlackBox 6.2, which requires Xcode 27.
 
 1. [Add Crashlytics to your app](https://firebase.google.com/docs/crashlytics/ios/get-started), including `GoogleService-Info.plist` and the dSYM upload script.
 2. In Xcode, choose File > Add Package Dependencies, enter `https://github.com/dodobrands/BlackBoxFirebaseCrashlytics` and add the `BlackBoxFirebaseCrashlytics` product to your app target.
