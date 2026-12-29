@@ -1,0 +1,65 @@
+name: Update Documentation
+
+on:
+  push:
+    tags:
+      - "*.*.*"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+env:
+  # The repository, the scheme and the documented module share one name
+  NAME: ${{ github.event.repository.name }}
+  DERIVED_DATA_PATH: "DerivedData"
+  ARCHIVE_PATH: "DerivedData/Build/Products/Debug-iphoneos/${{ github.event.repository.name }}.doccarchive"
+
+jobs:
+  update-docs:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Prepare Environment for App Build
+        uses: ./.github/actions/prepare_env_app_build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      # Built for iOS because the public API may be unavailable on the macOS host
+      - name: Build
+        run: >
+          xcodebuild docbuild
+          -scheme "$NAME"
+          -destination 'generic/platform=iOS'
+          -derivedDataPath "$DERIVED_DATA_PATH"
+          -quiet
+          DOCC_HOSTING_BASE_PATH="$NAME"
+
+      # DocC has no page at the site root
+      - name: Redirect root to the module page
+        run: |
+          module=$(echo "$NAME" | tr '[:upper:]' '[:lower:]')
+          echo "<!DOCTYPE html><meta http-equiv=\"refresh\" content=\"0; url=documentation/$module/\">" > "$ARCHIVE_PATH/index.html"
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ env.ARCHIVE_PATH }}
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
