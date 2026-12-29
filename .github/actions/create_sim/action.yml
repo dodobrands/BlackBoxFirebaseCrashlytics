@@ -8,7 +8,7 @@ inputs:
     description: "Device, e.g. 'iPhone 11'"
     required: true
   system:
-    description: "System, e.g. 'iOS17.4'"
+    description: "Runtime identifier, e.g. 'com.apple.CoreSimulator.SimRuntime.iOS-27-3'"
     required: true
 
 outputs:
@@ -20,10 +20,29 @@ runs:
   using: "composite"
 
   steps:
+  - name: Install runtime
+    shell: bash
+    run: |
+      name="${{ inputs.system }}"
+      if xcrun simctl list runtimes --json | jq -e --arg id "$name" 'any(.runtimes[]; .identifier == $id and .isAvailable)' > /dev/null; then
+        echo "$name is already installed"
+        exit 0
+      fi
+
+      name="${name##*.}"
+      platform="${name%%-*}"
+      version="${name#*-}"
+      version="${version//-/.}"
+      if ! xcodebuild -downloadPlatform "$platform" -buildVersion "$version" -architectureVariant arm64 | tr '\r' '\n' | tail -5; then
+        echo "::error::Could not install the $platform $version simulator runtime"
+        exit 1
+      fi
+
   - name: Create
     id: create
     shell: bash
     run: |
+      # Not booted here: the first boot overloads the runner and slows the build down.
+      # xcodebuild boots the simulator when the tests start
       uuid=$(xcrun simctl create "${{ inputs.name }}" "${{ inputs.device }}" "${{ inputs.system }}")
-      xcrun simctl boot "$uuid"
       echo "uuid=$uuid" >> "$GITHUB_OUTPUT"
