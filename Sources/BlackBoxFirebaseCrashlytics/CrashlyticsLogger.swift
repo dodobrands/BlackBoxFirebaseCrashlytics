@@ -10,11 +10,36 @@ import Foundation
 import BlackBox
 import FirebaseCrashlytics
 
+/// Sends BlackBox logs and errors to Firebase Crashlytics
+///
+/// > Important: Call `FirebaseApp.configure()` first. Anything logged before that never reaches Crashlytics.
+///
+/// An error is recorded as `NSError`. Conform it to `CustomNSError` to control its code and details.
+///
+/// A log message contains the text, the source and [`userInfo`](https://dodobrands.github.io/BlackBox/documentation/blackbox/blackbox/genericevent/userinfo):
+/// ```
+/// Menu opened
+///
+/// [Source]
+/// MenuScreen:12
+/// onAppear()
+///
+/// [User Info]
+/// {
+///   "city" : "Dubai"
+/// }
+/// ```
+/// The end of a measurement also contains its duration. Trace and span identifiers are not sent.
 public class CrashlyticsLogger: BBLoggerProtocol {
     private let messagesLogLevels: [BBLogLevel]
     private let errorsLogLevels: [BBLogLevel]
     private let logFormat: BBLogFormat
     
+    /// Creates a logger
+    /// - Parameters:
+    ///   - messagesLogLevels: Levels of logs, errors and measurements to attach as messages
+    ///   - errorsLogLevels: Levels of errors to record as non-fatal errors
+    ///   - logFormat: Format of messages: level icons, one-line source and duration
     public init(messagesLogLevels: [BBLogLevel],
                 errorsLogLevels: [BBLogLevel],
                 logFormat: BBLogFormat = BBLogFormat()) {
