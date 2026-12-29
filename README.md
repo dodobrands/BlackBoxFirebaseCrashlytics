@@ -9,7 +9,7 @@ Builds for iOS, macOS, Mac Catalyst, tvOS and watchOS. It also builds for vision
 
 ## Install
 
-Requires Xcode 26.2. `withSpan` needs BlackBox 6.2, which requires Xcode 27.
+Requires iOS 15, Mac Catalyst 15, macOS 10.15, tvOS 15 or watchOS 7, and Xcode 26.2 or later. `withSpan` needs BlackBox 6.2, which requires Xcode 27.
 
 1. [Add Crashlytics to your app](https://firebase.google.com/docs/crashlytics/ios/get-started), including `GoogleService-Info.plist` and the dSYM upload script.
 2. In Xcode, choose File > Add Package Dependencies, enter `https://github.com/dodobrands/BlackBoxFirebaseCrashlytics` and add the `BlackBoxFirebaseCrashlytics` product to your app target.
@@ -32,7 +32,7 @@ targets: [
 
 ## Set up
 
-Your app calls `FirebaseApp.configure()` once at launch, in `application(_:didFinishLaunchingWithOptions:)`. In SwiftUI it is the same method, in the app delegate that the Firebase guide has you create. If you followed the guide, the call is already there. Do not add another, a second call crashes the app. Set up BlackBox right after it:
+Your app calls `FirebaseApp.configure()` once at launch, in `application(_:didFinishLaunchingWithOptions:)` (on macOS and watchOS, in `applicationDidFinishLaunching`). In SwiftUI it is the same method, in the app delegate that [the Firebase guide](https://firebase.google.com/docs/ios/setup) has you create. If you followed the guide, the call is already there. Do not add another, a second call crashes the app. Set up BlackBox right after it:
 
 ```swift
 BlackBox.instance = BlackBox(
@@ -77,13 +77,13 @@ Run the app, then launch it again: Crashlytics sends non-fatal errors on the nex
 
 The two filters are independent. `BlackBox.log("Text", level: .error)` is a message, so it never creates a non-fatal error.
 
-To send measurements to Firebase, use [BlackBoxFirebasePerformance](https://github.com/dodobrands/BlackBoxFirebasePerformance).
+To send measurements to Firebase Performance, use [BlackBoxFirebasePerformance](https://github.com/dodobrands/BlackBoxFirebasePerformance).
 
 ## Before you ship
 
 - **Give errors fixed codes and domains.** Crashlytics groups non-fatal errors by domain and code. Swift numbers enum cases itself, and editing the enum can change the numbers and mix up the groups. The domain of a `private` error changes on each launch, so each launch can create a new group. See [Logging Errors](https://dodobrands.github.io/BlackBox/documentation/blackbox/loggingerrors).
 - **Lower the level of expected errors** with [`BBLogLevelProvider`](https://dodobrands.github.io/BlackBox/documentation/blackbox/loggingerrors#Change-the-level), so that `errorsLogLevels: [.error]` skips them. Crashlytics keeps only the last eight non-fatal errors of a session, and frequent ones push out the rest.
-- **Do not log personal data.** Messages, `userInfo` and the source file, function and line leave the device. What Firebase collects itself is described in its [privacy documentation](https://firebase.google.com/docs/ios/app-store-data-collection).
+- **Do not log personal data.** Messages, `userInfo` and the source file, function and line leave the device. So do the domain, code and `userInfo` of each recorded `NSError`: in a network error it can contain the URL with its query. What Firebase collects itself is described in its [privacy documentation](https://firebase.google.com/docs/ios/app-store-data-collection).
 
 Crashlytics has [other limits](https://firebase.google.com/docs/crashlytics/ios/customize-crash-reports), such as the size of the attached log.
 

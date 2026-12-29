@@ -14,7 +14,7 @@ import FirebaseCrashlytics
 ///
 /// > Important: Call `FirebaseApp.configure()` first. Anything logged before that never reaches Crashlytics.
 ///
-/// An error is recorded as `NSError`. Conform it to `CustomNSError` to control its code and details.
+/// An error is recorded as `NSError`. Conform it to `CustomNSError` to control its domain, code and details.
 ///
 /// A log message contains the text, the source and [`userInfo`](https://dodobrands.github.io/BlackBox/documentation/blackbox/blackbox/genericevent/userinfo):
 /// ```
