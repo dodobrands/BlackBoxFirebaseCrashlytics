@@ -3,7 +3,7 @@
 //  DodoPizza
 //
 //  Created by Алексей Берёзка on 27.02.2020.
-//  Copyright © 2020 Dodo Pizza. All rights reserved.
+//  Copyright © 2020 Dodo Pizza.
 //
 
 import Foundation
