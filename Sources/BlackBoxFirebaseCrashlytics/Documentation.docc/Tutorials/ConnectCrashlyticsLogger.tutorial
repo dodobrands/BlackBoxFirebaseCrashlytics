@@ -1,0 +1,79 @@
+@Tutorial(time: 10) {
+    @Intro(title: "Connecting CrashlyticsLogger") {
+        Send BlackBox logs and errors to Firebase Crashlytics. You'll connect the logger at app launch, check it with a test error and choose the levels to send.
+        
+        Before you start, [install the package](https://github.com/dodobrands/BlackBoxFirebaseCrashlytics#install).
+    }
+    
+    @Section(title: "Connect the logger") {
+        @ContentAndMedia {
+            ``BlackBoxFirebaseCrashlytics/CrashlyticsLogger`` works only after Firebase is configured, so the order of calls matters.
+        }
+        
+        @Steps {
+            @Step {
+                Open the app delegate and find `FirebaseApp.configure()`.
+                
+                If you followed [the Firebase guide](https://firebase.google.com/docs/ios/setup), the call is already there. Do not add another, a second call crashes the app. In SwiftUI use the same app delegate, the guide has you create it. On macOS and watchOS the method is `applicationDidFinishLaunching`.
+                
+                @Code(name: "AppDelegate.swift", file: "AppDelegate_1.swift")
+            }
+            
+            @Step {
+                Set up BlackBox right after it.
+                
+                Anything logged before both calls have run never reaches Crashlytics. If you connect several loggers, put them all in this list: a new `BlackBox.instance` replaces the previous one.
+                
+                @Code(name: "AppDelegate.swift", file: "AppDelegate_2.swift")
+            }
+        }
+    }
+    
+    @Section(title: "Check that it works") {
+        @ContentAndMedia {
+            Log a test error and find it in the Firebase console.
+        }
+        
+        @Steps {
+            @Step {
+                Declare an error and log it after the setup.
+                
+                Declare it at file level, not inside a function, and without `private`. Otherwise its domain changes on each launch, and each launch can create a new group in Crashlytics.
+                
+                @Code(name: "AppDelegate.swift", file: "AppDelegate_3.swift", previousFile: "AppDelegate_2.swift")
+            }
+            
+            @Step {
+                Run the app, then launch it again.
+                
+                Crashlytics sends non-fatal errors on the next launch. The error appears in the Firebase console under Crashlytics. After that remove the test error.
+                
+                @Code(name: "AppDelegate.swift", file: "AppDelegate_4.swift")
+            }
+        }
+    }
+    
+    @Section(title: "Choose the levels") {
+        @ContentAndMedia {
+            [Two filters](doc:BlackBoxFirebaseCrashlytics/CrashlyticsLogger/init(messagesLogLevels:errorsLogLevels:logFormat:)) decide what is sent. They are independent.
+        }
+        
+        @Steps {
+            @Step {
+                Choose what to attach as messages in `messagesLogLevels`.
+                
+                Logs, errors and measurements with these levels are attached to crashes and non-fatal errors. `withSpan` and `BlackBox.log("Text")` use the `debug` level unless you set another. Without `.debug`, as here, they are missing from the reports.
+                
+                @Code(name: "AppDelegate.swift", file: "AppDelegate_5.swift", previousFile: "AppDelegate_2.swift")
+            }
+            
+            @Step {
+                Choose which errors to record in `errorsLogLevels`.
+                
+                `BlackBox.log(error)` with one of these levels creates a non-fatal error. `BlackBox.log("Text", level: .error)` is a message, so it never does. Errors have the `error` level unless you change it. [Lower the level](https://dodobrands.github.io/BlackBox/documentation/blackbox/loggingerrors#Change-the-level) of expected errors, so that `[.error]` skips them: Crashlytics keeps only the last eight non-fatal errors of a session, and frequent ones push out the rest.
+                
+                @Code(name: "AppDelegate.swift", file: "AppDelegate_6.swift")
+            }
+        }
+    }
+}
