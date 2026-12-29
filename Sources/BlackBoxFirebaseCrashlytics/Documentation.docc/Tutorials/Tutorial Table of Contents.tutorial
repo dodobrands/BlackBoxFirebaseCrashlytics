@@ -1,0 +1,12 @@
+@Tutorials(name: "BlackBoxFirebaseCrashlytics") {
+    @Intro(title: "BlackBoxFirebaseCrashlytics Tutorials") {
+        Learn to send BlackBox logs and errors to Firebase Crashlytics.
+    }
+    
+    @Chapter(name: "Getting Started") {
+        Connect the logger, check that errors arrive and choose what to send.
+        
+        @Image(source: "warning", alt: "A warning sign")
+        @TutorialReference(tutorial: "doc:ConnectCrashlyticsLogger")
+    }
+}
